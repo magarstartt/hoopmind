@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+    --background: 222 18% 7%;
+    --foreground: 210 40% 96%;
+    --card: 220 17% 10%;
+    --card-foreground: 210 40% 96%;
+    --popover: 220 17% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 25 100% 55%;
+    --primary-foreground: 20 18% 8%;
+    --secondary: 215 16% 18%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 216 14% 16%;
+    --muted-foreground: 215 13% 68%;
+    --accent: 190 100% 60%;
+    --accent-foreground: 215 25% 9%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 96%;
+    --border: 216 13% 21%;
+    --input: 216 13% 21%;
+    --ring: 25 100% 55%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+
+  ::selection {
+    background: rgba(255, 122, 26, 0.35);
+  }
+}
+
+@layer components {
+  .court-panel {
+    @apply border border-white/10 bg-card/[0.78] shadow-2xl backdrop-blur-xl;
+  }
+
+  .court-line {
+    background-image: linear-gradient(90deg, transparent, rgba(255, 122, 26, 0.5), transparent);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
